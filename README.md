@@ -30,15 +30,16 @@ That one `npm run dev` starts everything. With no `DATABASE_URL`, the API uses a
 
 ## Deploy (free)
 
+**Live:** https://ground-work-gamma.vercel.app (the API behind it: https://groundwork-api-30z9.onrender.com/health).
+
 The website runs on **Vercel**, the API on **Render** (free plan) and the database on **Neon**. The browser only talks to the Vercel site; Vercel forwards `/api/*` to Render, so the session cookie stays first-party.
 
 1. **Neon:** create a project (pgvector is available) and copy its connection string.
-2. **Render (API):** New → Blueprint → pick this repository. `render.yaml` sets everything except three values Render asks for:
+2. **Render (API):** New → Blueprint → pick this repository. `render.yaml` sets everything except two secrets Render asks for:
    - `DATABASE_URL`: the Neon connection string.
    - `LLM_API_KEY`: your Gemini key.
-   - `CORS_ORIGINS`: the Vercel site's address, e.g. `https://your-app.vercel.app` (fill in after step 3; any placeholder works for the first deploy).
 3. **Vercel (website):** New Project → import this repository → Root Directory `apps/web` → add the environment variable `API_URL` = the Render service address (e.g. `https://groundwork-api.onrender.com`) → Deploy.
-4. Set `CORS_ORIGINS` on Render to the Vercel address and redeploy the API.
+4. If your Vercel address differs, change `CORS_ORIGINS` in `render.yaml` to it and push; Render redeploys the API.
 
 Free-plan limits to expect: the API sleeps after 15 minutes without visitors and the next visit waits about a minute while it wakes; it has 0.1 CPU and 512 MB RAM, so large PDFs index slowly; Vercel cuts off a proxied request after 120 seconds.
 
