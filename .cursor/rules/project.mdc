@@ -1,0 +1,8 @@
+---
+description: Project rules for Groundwork (document Q&A)
+alwaysApply: true
+---
+
+Follow @CLAUDE.md at the repository root. It lists the commands, the invariants that must not regress (verified citations, row-level security, current-version-only retrieval, deletion of derived data, untrusted document text, no model calls inside DB transactions, no secrets in the repo) and the code conventions.
+
+Run `npm test` after changing anything under apps/api, and `npm run typecheck` before finishing.
